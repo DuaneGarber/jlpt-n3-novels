@@ -15,8 +15,12 @@ def chapter(nv, n, chs):
     seen = fresh(); e = html.escape
     story = ''.join('<hr>' if l == '***' else f'<p>{ruby(l, seen)}</p>' for l in c['body'])
     a = ''
-    if c['kanji']:
-        a += '<h3>新しい漢字</h3><ul class="kj">' + ''.join(f'<li><b>{e(k)}</b><span>{e(r)} <small>{e(en)}</small><br><small>{e(w)}（{e(wr)}）</small></span></li>' for k, r, en, w, wr in c['kanji']) + '</ul>'
+    rows, head = c['kanji'], '新しい漢字'
+    if not rows:   # a chapter that teaches nothing new reviews the latest kanji it uses
+        body = plain(''.join(c['body'])); head = '復習の漢字'
+        rows = [r for k in range(n-1, 0, -1) for r in parse(nv.path(k))['kanji'] if r[0] in body][:8]
+    if rows:
+        a += f'<h3>{head}</h3><ul class="kj">' + ''.join(f'<li><b>{e(k)}</b><span>{e(r)} <small>{e(en)}</small><br><small>{e(w)}（{e(wr)}）</small></span></li>' for k, r, en, w, wr in rows) + '</ul>'
     a += '<h3>言葉</h3><ul class="wd">' + ''.join(f'<li><span>{e(w)}' + (f'<small>{e(r)}</small>' if r != w else '') + f'</span><small lang="en">{e(en)}</small></li>' for w, r, en in c['words']) + '</ul>'
     a += '<h3>問題</h3><ol class="qz">' + ''.join(f'<li>{ruby(q, fresh())}<details><summary>答え</summary>{ruby(x, fresh())}</details></li>' for q, x in c['quiz']) + '</ol>'
     nav = (f'<a href="#{slug}-{n-1}">前の章へ</a>' if n-1 in chs else '<a href="#">もくじ</a>') + (f'<a class="go" href="#{slug}-{n+1}">次の章へ</a>' if n+1 in chs else '')

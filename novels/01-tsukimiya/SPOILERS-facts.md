@@ -115,3 +115,22 @@ PLOT CHECK ch14-19 (settled, overrides anything older). State of knowledge at ~1
 - ALIBIS: what counts is 21:30-22:30, not 23:00-2:00. 明 + 大山 are finally clear: receipt in 五反田 at 21:40, bar camera 22:30-2:10. They have nothing to do with theft or register either, but nobody has said so yet. 勉 is with the police since Mon afternoon, not arrested; the doctor said he would go to the police himself on 6 Jan if 勉 was not back.
 - DOCTOR knows since 5 Jan noon: garden estimate, 勉 is at the police. He has NOT been told: cups found, note, 春's confession, register, blood test. He knows from the box he stole that it held the wrong shoes.
 - SNOW: light snow from ~13:00 on 5 Jan and still falling at 21:00. 直 came home by the shop door in long boots and 京子's coat, soaked, and has not looked for footprints; 祖父's bedding is folded (left some time after 21:00).
+ch20-22 (one night, Wed 6 Jan ~1:10 to ~4:00; settled, for ch23-24):
+ch20: 祖父's letter 「先生に靴を返してくる。心配するな。」 lay under the open shoe-cream can, on the back of 直's paper 「西田先生。左が少し重い」. He left ~23:00 in his work apron and the good black leather shoes 祖母 chose for him.
+ch20: signboard of the clinic says 「西田医院 医師 西田光一」 (直 has never thought about the first name). 先生 has packed: two boxes by the 処置室, 『処分』 and 『次の先生へ』 (notebooks about every patient).
+ch20: upstairs he keeps a second 将棋 board with the same unfinished position as the one at 月見屋.
+ch21: 先生 puts on the black shoes at 祖父's request; they fit; 「足が、覚えていますね」. The stolen 「石」 practice shoes are there, polished by him.
+ch21: 祖父's heart stops; 直 calls 119 and 京子; 先生 saves him (heart massage + AED), wearing the black shoes, though the outside door stood open. During it he calls 「光一」.
+ch22: 京子 rides in the ambulance with 祖父 (so she knows it is 先生); 祖父 to 直: 「靴を、たのむ」. Next words when he wakes, by phone via 京子, before dawn: 「靴は」.
+ch22: 1996 as told by 先生: 西田光一 had no parents or siblings; collapsed at night, chest; 水野 did not call an ambulance because he thought he could save him himself; buried him in the hole for the pond. Money he later sent to his wife came back (address unknown).
+ch22: the torn register strip 「十二月十二日 西田光一」 was given to him by 和夫 on 21 Dec; 先生 kept it with his 将棋 board; now with 黒田, like the sake bottle (half full, sleeping medicine in it).
+ch22: 和夫 wanted him to meet 勉, then go to the police together; 和夫 did NOT know about the body. 先生 did not tell him.
+ch22: 先生 gives the black shoes back to 直 (「まだ」はけません) and leaves in his grey ones; 勉 ties his lace: 「あぶないよ」. So 直 HAS THE BLACK SHOES for ch24. 勉 came with 黒田's car.
+ch22: 直 is told everything; 光一's bones are still under the pond at the end of ch22.
+ch23: 春 left for her sister's until her case was decided; note on the inn's door 『春まで休みます』; prosecutors decide on 31 Jan not to take her to court; she comes back with the cart on the morning of 1 Feb. 直 sleeps at 月見屋 while 祖父 is in hospital; 勉 (still on leave) makes breakfast.
+ch23: Thu 14 Jan pond opened; 明 drives the digger (works for 大山 now, pays back the three million from his wages); 大山 gives up the building for the present (nobody would live there). 光一 lay among the tree roots, without coat, bag or shoes.
+ch23: 和子's unused sandals (26 cm) and the wooden tag of place three were at the bottom of the 『とても大事』 box under 京子's test; the sandals stand on 光一's grave (Sun 31 Jan, 町のお寺, two places from 和夫 and 和子; stone says only 西田光一).
+ch23: 黒田's old resignation letter was used as stuffing for his wet left shoe. The box 『次の先生へ』 went to 祖父's young hospital doctor. Letter from a young woman of the northern town (carried through the snow at two, now works with small children); 祖父: 「わしも、助けられたほうだ」.
+ch24: Tue 23 Mar 黒田 brings back the 「石」 practice shoes; 直 polishes the black shoes a last time, resoles 勉's and stamps them with the 「直」 stamp 祖父 had made ten years ago. Her unfinished grey insole stays in the drawer.
+ch24: Wed 24 Mar 勉 takes the black shoes to 水野進 (awaiting trial); not allowed to wear them, they are kept on a shelf with a number tag; his mother's message 「もう、いいです」. 直 waited outside. 勉 returns to school in April.
+ch24: 20 March 京子 (from 大阪) and 春 (from Tokyo, carrying 和夫's brown shoes) met at the airport in 北海道. 京子 left her job in February. Inn reopens on the evening of 24 March; postcard with a 将棋 move 『7三銀』 (a losing move; nobody plays the reply). No pond yet; tree may or may not live.
