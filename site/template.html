@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>Japanese mystery novels</title>
+<meta name="claude:search" content="A reading page for original Japanese mystery novels written for JLPT N4 to N3 learners. Pick a chapter and read on a phone, switch furigana on and off, tap a word to see its reading, change the text size, and check kanji, vocabulary and plot questions after each chapter. Night canal cover, plain reading pages. Also: graded reader, ebook, light novel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPMincho&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2027);--ink:light-dark(#14211f,#e6ece6);--soft:light-dark(#55676a,#9db4b4);--line:light-dark(#cfdad7,#28454c);--band:light-dark(#e3eeeb,#12303a);--red:light-dark(#b93320,#ff8a72);--size:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button,a{color:inherit;font:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cover{background:#0d3a45;color:#f6f1dc;position:relative;overflow:hidden}
+.cover svg{display:block;width:100%;height:clamp(300px,58vw,560px)}
+.cover .t{padding:clamp(24px,5vw,48px) max(5vw,20px) 0;max-width:900px;margin:auto;text-align:center}
+.cover h1{font:400 clamp(38px,9vw,64px)/1.35 "Zen Antique","BIZ UDPMincho",serif;margin:0}
+.cover rt{font-size:.24em}
+.cover p{margin:6px 0 0}
+.wrap{max-width:720px;margin:auto;padding:24px max(5vw,18px) 64px}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;background:#b93320;color:#fff;border-radius:6px;text-decoration:none;font-weight:700;margin:4px 0 24px}
+.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:center;min-height:60px;padding:8px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.toc .n{color:var(--soft);font-size:14px}.toc .k{display:block;color:var(--soft);font-size:14px;letter-spacing:.12em}
+.toc .b{font-size:18px}
+.note{color:var(--soft);font-size:14px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:4px max(3vw,10px)}
+.bar a,.bar button{min-height:44px;min-width:44px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;padding:0 8px;border-radius:6px}
+.bar .sp{flex:1}
+.sw{width:38px;height:22px;border-radius:11px;background:var(--soft);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--bg);top:3px;left:3px;transition:left .15s}
+[aria-checked=true] .sw{background:var(--red)}[aria-checked=true] .sw::after{left:19px}
+.ch{max-width:41em;margin:auto;padding:28px max(5vw,20px) 60px}
+.ch header p{margin:0;color:var(--soft)}
+.ch h2{font:400 clamp(28px,7vw,40px)/1.6 "Zen Antique","BIZ UDPMincho",serif;margin:0 0 20px}
+.story{font:var(--size)/2.15 "BIZ UDPMincho","Hiragino Mincho ProN","Noto Serif JP",serif;line-break:strict}
+.story p{margin:0 0 .55em;overflow-wrap:anywhere}
+.story hr{border:0;margin:1.6em auto;width:26px;height:26px;border-radius:50%;background:var(--band);box-shadow:inset -6px 0 0 var(--line)}
+ruby{ruby-align:center}rt{font-size:.5em;line-height:1.1;color:var(--soft);font-family:"Zen Kaku Gothic New",sans-serif;user-select:none;-webkit-user-select:none}
+.cover rt{color:inherit}
+ruby.f>rt,.nofuri ruby>rt{display:none}ruby.s>rt,.cover ruby>rt{display:ruby-text!important}
+.story ruby{cursor:pointer}
+.story ruby.s{background:var(--band)}
+.after{background:var(--band)}.after>div{max-width:720px;margin:auto;padding:28px max(5vw,20px) 40px}
+.after h3{font-size:20px;margin:28px 0 8px}.after h3:first-child{margin-top:0}
+.kj{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 28px}
+.kj li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.kj b{font:400 42px/1.1 "BIZ UDPMincho",serif}
+.kj small,.wd small{font-size:14px;color:var(--soft)}
+.wd{margin:0;padding:0;list-style:none}.wd li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:8px 0;align-items:baseline}
+.wd span{font-size:18px}.wd small{display:block}
+.qz{padding-left:1.4em;margin:0;line-height:2}.qz li{margin-bottom:10px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--red)}summary::before{content:"＋";margin-right:6px}details[open] summary::before{content:"−"}
+.nav{display:flex;gap:12px;max-width:720px;margin:auto;padding:24px max(5vw,20px) 56px}
+.nav a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.nav a.go{border:0;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="home"><!--HOME--></main>
+<div id="reader" hidden>
+<nav class="bar"><a href="#" id="back">もくじ</a><span class="sp"></span>
+<button id="size" aria-label="Text size">文字 <span id="sizev">中</span></button>
+<button id="furi" role="switch" aria-checked="true">ふりがな<span class="sw"></span></button></nav>
+<!--CHAPTERS-->
+</div>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const get=k=>{try{return localStorage.getItem('novels.'+k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem('novels.'+k,v)}catch{}};
+// furigana switch
+const furi=on=>{root.classList.toggle('nofuri',!on);$('#furi').setAttribute('aria-checked',on);set('furi',on?1:0)};
+// first visible paragraph, so that switching or resizing keeps the reader's place
+const ps=()=>[...$$('.chapter:not([hidden]) .story>*')];
+const top=()=>{const a=ps();const i=a.findIndex(p=>p.getBoundingClientRect().bottom>60);return i<0?a.length-1:i};
+const keep=fn=>{const p=ps()[top()],y=p?.getBoundingClientRect().top;fn();if(p&&scrollY>5)scrollBy(0,p.getBoundingClientRect().top-y)};
+$('#furi').onclick=()=>keep(()=>furi(root.classList.contains('nofuri')));furi(get('furi')!=='0');
+const sizes=[['小',17],['中',19],['大',22],['特大',26]];let si=+(get('size')??1);
+const size=()=>{const s=sizes[si]||sizes[1];root.style.setProperty('--size',s[1]+'px');$('#sizev').textContent=s[0]};
+$('#size').onclick=()=>keep(()=>{si=(si+1)%sizes.length;set('size',si);size()});size();
+document.addEventListener('click',e=>{const r=e.target.closest?.('.story ruby');if(r&&(r.classList.contains('f')||r.classList.contains('s')||root.classList.contains('nofuri')))r.classList.toggle('s')});
+// routing: #<novel>-<chapter>
+let cur=null;
+const show=()=>{const id=location.hash.slice(1),c=id&&document.getElementById('c-'+id);cur=c?id:null;
+ $('#home').hidden=!!c;$('#reader').hidden=!c;$$('.chapter').forEach(x=>x.hidden=x!==c);
+ if(c){set('last',id);set('last.'+c.dataset.novel,id);const i=+(get('pos.'+id)||0),p=ps()[i];if(i>0&&p)scrollTo(0,p.getBoundingClientRect().top+scrollY-64);else scrollTo(0,0)}
+ else{scrollTo(0,0);$$('.go[data-novel]').forEach(a=>{const l=get('last.'+a.dataset.novel);if(l&&document.getElementById('c-'+l)){a.href='#'+l;a.textContent='つづきから（第'+l.split('-').pop()+'章）'}})}};
+addEventListener('hashchange',show);show();document.fonts?.ready.then(()=>{if(cur&&scrollY>0)show()});
+let t;addEventListener('scroll',()=>{clearTimeout(t);const id=cur;t=setTimeout(()=>{if(id&&id===cur)set('pos.'+id,scrollY<80?0:top())},200)},{passive:true});
+}</script></body></html>
