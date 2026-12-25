@@ -27,6 +27,10 @@ def reading_mismatches(line):
         if not KANJI.search(got) and got != want and got not in NAMES: out.append(f'{t.surface()}: {got} / dictionary {want}')
     return out
 
+def list_ok(word, reading):
+    if not TOK: return True
+    return hira(''.join(t.reading_form() for t in TOK.tokenize(word, SplitMode.C))) == hira(reading)
+
 def check(nv, n):
     ch = parse(nv.path(n)); E, W = [], []
     allowed = {c for c, k in nv.intro.items() if k <= n}
@@ -43,6 +47,13 @@ def check(nv, n):
             for c in KANJI.findall(b):
                 if c in nv.taught and c not in allowed: E.append(f'{c} ({b}) is not taught until chapter {nv.intro[c]}: use kana or another word')
                 elif c not in KNOWN and c not in nv.taught: off[c] += 1
+        for m in re.finditer(r'[A-Za-z0-9０-９]+', plain(ln)): W.append('ASCII or digit in story: '+m[0])
+        for nm, r in nv.meta.get('names', {}).items():
+            if nm in bare: E.append(f'name without markup: {nm}')
+        for b, r in RUBY.findall(ln):
+            want = nv.meta.get('names', {}).get(b)
+            if want and r != want: E.append(f'name reading: {b} is {want}, not {r}')
+            if re.search(r'[ぁ-ゖ]$', b): W.append('okurigana inside markup: '+b)
     text = plain(''.join(body)); cnt = collections.Counter(text)
     for c in nv.new[n]:
         if cnt[c] < 3: E.append(f'new kanji {c} appears {cnt[c]}x in the body, needs 3+')
@@ -50,7 +61,9 @@ def check(nv, n):
         E.append('新しい漢字 list must be exactly, in order: '+' '.join(nv.new[n]))
     for row in ch['kanji']:
         if len(row) != 5: E.append('kanji row needs 5 fields: '+'|'.join(row))
+        elif not list_ok(row[3], row[4]): W.append(f'list reading? {row[3]} {row[4]}')
     for row in ch['words']:
+        if len(row) == 3 and not list_ok(row[0], row[1]): W.append(f'list reading? {row[0]} {row[1]}')
         if len(row) != 3: E.append('word row needs 3 fields: '+'|'.join(row))
         elif row[0].rstrip('するなだの')[:2] not in text and row[0][:1] not in text: W.append('word not in body: '+row[0])
     if not 6 <= len(ch['words']) <= 14: E.append(f"言葉 has {len(ch['words'])} rows, want 8-12")
@@ -73,7 +86,9 @@ def check(nv, n):
 if __name__ == '__main__':
     nv = Novel(sys.argv[1]); sel = [int(x) for x in sys.argv[2:]] or nv.chapters(); bad = 0; tot = {}
     for n in sel:
-        E, W, size, tot[n] = check(nv, n); bad += len(E)
+        try: E, W, size, tot[n] = check(nv, n)
+        except (ValueError, IndexError) as x: print(f'== chapter {n}: FAIL, format: {x}'); bad += 1; continue
+        bad += len(E)
         print(f'== chapter {n}: {"FAIL" if E else "ok"} ({size} chars, new {nv.new[n] or "-"})')
         for x in dict.fromkeys(E): print('  ERROR', x)
         for x in dict.fromkeys(W): print('  warn ', x)

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>Japanese mystery novels</title>
+<meta name="claude:search" content="A reading page for original Japanese mystery novels written for JLPT N4 to N3 learners. Pick a chapter and read on a phone, switch furigana on and off, tap a word to see its reading, change the text size, and check kanji, vocabulary and plot questions after each chapter. Night canal cover, plain reading pages. Also: graded reader, ebook, light novel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPMincho&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2027);--ink:light-dark(#14211f,#e6ece6);--soft:light-dark(#55676a,#9db4b4);--line:light-dark(#cfdad7,#28454c);--band:light-dark(#e3eeeb,#12303a);--red:light-dark(#b93320,#ff8a72);--size:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button,a{color:inherit;font:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cover{background:#0d3a45;color:#f6f1dc;position:relative;overflow:hidden}
+.cover svg{display:block;width:100%;height:clamp(300px,58vw,560px)}
+.cover .t{padding:clamp(24px,5vw,48px) max(5vw,20px) 0;max-width:900px;margin:auto;text-align:center}
+.cover h1{font:400 clamp(38px,9vw,64px)/1.35 "Zen Antique","BIZ UDPMincho",serif;margin:0}
+.cover rt{font-size:.24em}
+.cover p{margin:6px 0 0}
+.wrap{max-width:720px;margin:auto;padding:24px max(5vw,18px) 64px}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;background:#b93320;color:#fff;border-radius:6px;text-decoration:none;font-weight:700;margin:4px 0 24px}
+.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:center;min-height:60px;padding:8px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.toc .n{color:var(--soft);font-size:14px}.toc .k{display:block;color:var(--soft);font-size:14px;letter-spacing:.12em}
+.toc .b{font-size:18px}
+.note{color:var(--soft);font-size:14px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:4px max(3vw,10px)}
+.bar a,.bar button{min-height:44px;min-width:44px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;padding:0 8px;border-radius:6px}
+.bar .sp{flex:1}
+.sw{width:38px;height:22px;border-radius:11px;background:var(--soft);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--bg);top:3px;left:3px;transition:left .15s}
+[aria-checked=true] .sw{background:var(--red)}[aria-checked=true] .sw::after{left:19px}
+.ch{max-width:41em;margin:auto;padding:28px max(5vw,20px) 60px}
+.ch header p{margin:0;color:var(--soft)}
+.ch h2{font:400 clamp(28px,7vw,40px)/1.6 "Zen Antique","BIZ UDPMincho",serif;margin:0 0 20px}
+.story{font:var(--size)/2.15 "BIZ UDPMincho","Hiragino Mincho ProN","Noto Serif JP",serif;line-break:strict}
+.story p{margin:0 0 .55em;overflow-wrap:anywhere}
+.story hr{border:0;margin:1.6em auto;width:26px;height:26px;border-radius:50%;background:var(--band);box-shadow:inset -6px 0 0 var(--line)}
+ruby{ruby-align:center}rt{font-size:.5em;line-height:1.1;color:var(--soft);font-family:"Zen Kaku Gothic New",sans-serif;user-select:none;-webkit-user-select:none}
+.cover rt{color:inherit}
+ruby.f>rt,.nofuri ruby>rt{display:none}ruby.s>rt,.cover ruby>rt{display:ruby-text!important}
+.story ruby{cursor:pointer}
+.story ruby.s{background:var(--band)}
+.after{background:var(--band)}.after>div{max-width:720px;margin:auto;padding:28px max(5vw,20px) 40px}
+.after h3{font-size:20px;margin:28px 0 8px}.after h3:first-child{margin-top:0}
+.kj{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 28px}
+.kj li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.kj b{font:400 42px/1.1 "BIZ UDPMincho",serif}
+.kj small,.wd small{font-size:14px;color:var(--soft)}
+.wd{margin:0;padding:0;list-style:none}.wd li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:8px 0;align-items:baseline}
+.wd span{font-size:18px}.wd small{display:block}
+.qz{padding-left:1.4em;margin:0;line-height:2}.qz li{margin-bottom:10px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--red)}summary::before{content:"＋";margin-right:6px}details[open] summary::before{content:"−"}
+.nav{display:flex;gap:12px;max-width:720px;margin:auto;padding:24px max(5vw,20px) 56px}
+.nav a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.nav a.go{border:0;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="home"><section><div class="cover"><div class="t"><h1><ruby>月見屋<rt>つきみや</rt></ruby>の<ruby>靴<rt>くつ</rt></ruby></h1><p lang="en">The Shoes at Tsukimiya · N4 → N3</p></div><svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An old wooden inn beside a canal under a nearly full moon, with a pair of black shoes on the stone edge">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3a45"/><stop offset="1" stop-color="#3b7c80"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5a60"/><stop offset="1" stop-color="#0a2c35"/></linearGradient>
+<linearGradient id="lea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4043"/><stop offset="1" stop-color="#0c1113"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v560H0z"/>
+<circle cx="600" cy="185" r="98" fill="#f6f1dc"/><path d="M530 117a98 98 0 0 0 5 142 104 104 0 0 1-5-142z" fill="#dcd8c0"/>
+<g fill="#2f6b71"><path d="M0 250h90v310H0zM110 170h95v390h-95zM225 290h70v270h-70zM905 200h85v360h-85zM1010 120h100v440h-100zM1130 260h70v300h-70z"/></g>
+<g fill="#8fc0b6" opacity=".7"><path d="M128 200h12v9h-12zM166 238h12v9h-12zM128 300h12v9h-12zM184 332h12v9h-12zM22 290h12v9H22zM54 350h12v9H54zM1030 160h12v9h-12zM1066 214h12v9h-12zM1030 290h12v9h-12zM1084 330h12v9h-12zM925 240h12v9h-12zM955 316h12v9h-12z"/></g>
+<!-- inn -->
+<path d="M330 370h540v190H330z" fill="#3a2a26"/><path d="M700 370h170v190H700z" fill="#2a1e1d"/>
+<path d="M280 382q90-22 130-92h380q40 70 130 92z" fill="#152c33"/><path d="M410 290h380l12 20H398z" fill="#27474e"/>
+<path d="M300 470q60-8 90-32h420q30 24 90 32z" fill="#152c33"/><path d="M390 438h420l10 9H380z" fill="#27474e"/>
+<g fill="#f3dfa6"><path d="M372 392h92v40h-92zM486 392h92v40h-92zM600 392h72v40h-72zM360 484h110v62H360zM722 484h110v62H722z"/></g>
+<g stroke="#3a2a26" stroke-width="4"><path d="M395 392v40M418 392v40M441 392v40M509 392v40M532 392v40M555 392v40M624 392v40M648 392v40M388 484v62M415 484v62M442 484v62M750 484v62M777 484v62M804 484v62M360 515h110M722 515h110" fill="none"/></g>
+<path d="M510 478h180v82H510z" fill="#f7e8bb"/><path d="M510 478h180v44l-3 3h-39l-3-3-3 3h-39l-3-3-3 3h-39l-3-3-3 3h-39z" fill="#d5402b"/>
+<circle cx="600" cy="499" r="14" fill="#f6f1dc"/><path d="M555 478v46M645 478v46" stroke="#a92e1d" stroke-width="2"/>
+<!-- quay and water -->
+<path d="M0 556h1200v34H0z" fill="#59706f"/><path d="M0 556h1200v7H0z" fill="#9fb3ab"/>
+<path fill="url(#wat)" d="M0 590h1200v170H0z"/>
+<g fill="#f6f1dc"><path d="M520 612q80-9 160 0-80 9-160 0zM548 634q56-7 108 0-52 7-108 0zM500 656q90-9 180 0-90 9-180 0zM560 678q46-6 90 0-44 6-90 0z" opacity=".8"/></g>
+<g fill="#5f9a9a" opacity=".55"><path d="M90 624q90-8 180 0-90 8-180 0zM300 668q70-7 140 0-70 7-140 0zM780 628q90-8 200 0-100 8-200 0zM980 650q70-6 150 0-80 7-150 0z"/></g>
+<!-- stone edge and shoes -->
+<path d="M0 700q600-16 1200 0v60H0z" fill="#8a9c96"/><path d="M0 700q600-16 1200 0v9q-600-16-1200 0z" fill="#d3dcd2"/>
+<g id="s"><path d="M742 716c-4-26-2-46 6-62 14 8 34 8 50-1 12 22 34 33 62 39 22 5 32 12 32 25 0 5-3 8-8 8H750c-5 0-8-3-8-9z" fill="url(#lea)"/><path d="M748 654c14 8 34 8 50-1l3 6c-17 10-38 10-55 3z" fill="#7d8788"/><path d="M806 672l22-11M818 682l21-11M831 689l19-9" stroke="#aab3b1" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M741 717h151l-1 10H794l-4-4h-8v8h-39z" fill="#050809"/></g>
+<use href="#s" x="150" y="6"/>
+</svg>
+</div><div class="wrap"><a class="go" data-novel="tsukimiya" href="#tsukimiya-1">読む</a><p><ruby>北品川<rt>きたしながわ</rt></ruby>の小さな<ruby>靴<rt>くつ</rt></ruby>の店に、毎年十二月、同じ古い<ruby>靴<rt>くつ</rt></ruby>が来る。だれもはかない<ruby>靴<rt>くつ</rt></ruby>だ。</p><p class="note" lang="en">Every December, the same old pair of shoes comes to a small repair shop in Kita-Shinagawa. Nobody ever wears them. Tap a word while reading to show or hide its furigana.</p><ol class="toc"><li><a href="#tsukimiya-1"><span class="n">第1章</span><span class="b">だれもはかない<ruby>靴<rt>くつ</rt></ruby><span class="k">靴箱客宿寒笑返顔値</span></span></a></li></ol><p class="note" lang="en">1 of 24 chapters so far.</p></div></section></main>
+<div id="reader" hidden>
+<nav class="bar"><a href="#" id="back">もくじ</a><span class="sp"></span>
+<button id="size" aria-label="Text size">文字 <span id="sizev">中</span></button>
+<button id="furi" role="switch" aria-checked="true">ふりがな<span class="sw"></span></button></nav>
+<article class="chapter" id="c-tsukimiya-1" data-novel="tsukimiya" hidden><div class="ch"><header><p>第1章</p><h2>だれもはかない<ruby>靴<rt>くつ</rt></ruby></h2></header><div class="story"><p>わたしは、人の<ruby>顔<rt>かお</rt></ruby>より先に<ruby>靴<rt>くつ</rt></ruby>を見る。</p><p>あまりよくないくせだと思う。でも、しかたがない。<ruby>靴<rt>くつ</rt></ruby>を直すのが、わたしの仕事だからだ。</p><p><ruby>靴<rt>くつ</rt></ruby>は、いろいろなことを話してくれる。いつも急いでいる人の<ruby class="f">靴<rt>くつ</rt></ruby>は、つま先から先にうすくなる。重いかばんをいつも右手で持つ人は、右の<ruby class="f">靴<rt>くつ</rt></ruby>だけ<ruby>底<rt>そこ</rt></ruby>がうすくなる。<ruby class="f">靴<rt>くつ</rt></ruby>は、うそをつかない。</p><p>「<ruby>直<rt>なお</rt></ruby>、口が開いたままだぞ」</p><p>おじいさんの声がして、わたしは口を閉じた。<ruby class="f">靴<rt>くつ</rt></ruby>を見ていると、いつもこうなる。</p><p>わたしの名前は、<ruby>石田<rt>いしだ</rt></ruby><ruby>直<rt>なお</rt></ruby>。二十六歳。東京の<ruby>北品川<rt>きたしながわ</rt></ruby>で、おじいさんと二人で<ruby class="f">靴<rt>くつ</rt></ruby>の店をやっている。店の名前は「<ruby>石田靴店<rt>いしだくつてん</rt></ruby>」。新しい<ruby class="f">靴<rt>くつ</rt></ruby>は売っていない。古い<ruby class="f">靴<rt>くつ</rt></ruby>を直すだけの、小さな店だ。</p><p><ruby>北品川<rt>きたしながわ</rt></ruby>は、おもしろい町だ。駅の向こうには、高いビルがいくつも立っている。でも、こちら側には、古い家やせまい道が昔のままのこっている。少し歩けば、<ruby>運河<rt>うんが</rt></ruby>に出る。海の水が入ってくる、川のように広い水の道で、小さな船がたくさんならんでいる。風の強い日には、店のくつずみのにおいに、海のにおいがまざる。</p><hr><p>十二月二十一日、月曜日。とても<ruby>寒<rt>さむ</rt></ruby>い日だった。</p><p>午後五時、店のドアが開いて、つめたい風といっしょに、お<ruby>客<rt>きゃく</rt></ruby>さんが入ってきた。</p><p>「こんばんは。いやあ、<ruby>寒<rt>さむ</rt></ruby>いね。<ruby>鼻<rt>はな</rt></ruby>がとれるかと思ったよ」</p><p>「<ruby>北川<rt>きたがわ</rt></ruby>さん、いらっしゃい。だいじょうぶ、<ruby>鼻<rt>はな</rt></ruby>はちゃんとついていますよ」</p><p><ruby>北川<rt>きたがわ</rt></ruby><ruby>和夫<rt>かずお</rt></ruby>さんは、うれしそうに<ruby>笑<rt>わら</rt></ruby>った。</p><p><ruby>北川<rt>きたがわ</rt></ruby>さんは七十二歳。この近くで「<ruby>月見屋<rt>つきみや</rt></ruby>」という古い<ruby>宿<rt>やど</rt></ruby>をやっている。<ruby>客室<rt>きゃくしつ</rt></ruby>が六つしかない、木の<ruby>宿<rt>やど</rt></ruby>だ。わたしが子どものころから、店に来るたびに、おもしろい話をして<ruby>笑<rt>わら</rt></ruby>わせてくれる。</p><p>「<ruby class="f">靴<rt>くつ</rt></ruby>、できていますよ」</p><p>わたしは茶色の<ruby class="f">靴<rt>くつ</rt></ruby>を台の上に置いた。<ruby class="f">北川<rt>きたがわ</rt></ruby>さんの<ruby class="f">靴<rt>くつ</rt></ruby>だ。<ruby>底<rt>そこ</rt></ruby>を新しくして、色もぬり直してある。</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんの<ruby class="f">靴<rt>くつ</rt></ruby>を直すのは、楽しい。右も左も、前も後ろも、同じようにうすくなるからだ。まっすぐ、ゆっくり歩く人の<ruby class="f">靴<rt>くつ</rt></ruby>だ。</p><p>「おお、新しい<ruby class="f">靴<rt>くつ</rt></ruby>みたいだ。ありがとう」</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんはすぐに<ruby class="f">靴<rt>くつ</rt></ruby>をはいて、店の中を<ruby>三歩<rt>さんぽ</rt></ruby>、歩いた。それから、もう<ruby>三歩<rt>さんぽ</rt></ruby>。まるで子どもだ。</p><p>「いいねえ。このままはいて帰るよ。これなら、来年の春もたくさん歩ける」</p><p>お金を払うとき、<ruby class="f">北川<rt>きたがわ</rt></ruby>さんは紙に書いた<ruby>値段<rt>ねだん</rt></ruby>を見て、少し困った<ruby>顔<rt>かお</rt></ruby>をした。</p><p>「<ruby>直<rt>なお</rt></ruby>ちゃん、この<ruby>値段<rt>ねだん</rt></ruby>は安すぎるよ。これでは、店がつぶれてしまう」</p><p>「おじいさんが決めた<ruby>値段<rt>ねだん</rt></ruby>ですから」</p><p>「あの人は、三十年前から一度も<ruby>値上<rt>ねあ</rt></ruby>げしていないんじゃないかな」</p><p>店のおくで、おじいさんが小さくせきをした。聞こえているらしい。<ruby class="f">北川<rt>きたがわ</rt></ruby>さんとわたしは、声を出さずに<ruby>笑<rt>わら</rt></ruby>った。</p><hr><p>「それから、今年も、これをお願いします」</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんは、ふろしきを開いて、古い<ruby>箱<rt>はこ</rt></ruby>を出した。</p><p>ああ、もうそんな時期か、とわたしは思った。</p><p><ruby>箱<rt>はこ</rt></ruby>の中には、男の人の黒い<ruby class="f">靴<rt>くつ</rt></ruby>が入っている。毎年十二月になると、<ruby class="f">北川<rt>きたがわ</rt></ruby>さんはこの<ruby>箱<rt>はこ</rt></ruby>を持ってくる。わたしたちは<ruby class="f">靴<rt>くつ</rt></ruby>をきれいにみがいて、<ruby class="f">箱<rt>はこ</rt></ruby>に入れて、<ruby class="f">北川<rt>きたがわ</rt></ruby>さんに<ruby>返<rt>かえ</rt></ruby>す。そして次の年の十二月、同じ<ruby class="f">靴<rt>くつ</rt></ruby>がまた来る。</p><p>でも、<ruby class="f">靴<rt>くつ</rt></ruby>は一年前と全然変わっていない。<ruby>底<rt>そこ</rt></ruby>には、新しい土もついていない。</p><p>だれもはいていないのだ。</p><p>わたしは<ruby class="f">箱<rt>はこ</rt></ruby>を開けて、<ruby class="f">靴<rt>くつ</rt></ruby>を手に取った。もう三十年くらい前の<ruby class="f">靴<rt>くつ</rt></ruby>だ。高い<ruby class="f">靴<rt>くつ</rt></ruby>ではない。でも、<ruby>持ち主<rt>もちぬし</rt></ruby>が大切にはいていたことは、見れば分かる。<ruby>底<rt>そこ</rt></ruby>は、両方とも外側だけがうすい。足の外側に力を入れて歩く人だ。左の<ruby class="f">靴<rt>くつ</rt></ruby>の中には、かかとのところに、うすい<ruby>革<rt>かわ</rt></ruby>が一まい入っている。店で売っているものではない。だれかが自分で切って、入れたのだろう。あまり上手ではないけれど、ていねいな仕事だ。</p><p>「この<ruby class="f">靴<rt>くつ</rt></ruby>、昔のお<ruby>客<rt>きゃく</rt></ruby>さんのものでしたっけ」</p><p>前にも一度、聞いたことがある。でも、もう一度聞きたかった。</p><p>「そう。うちにとまったお<ruby>客<rt>きゃく</rt></ruby>さんのだよ。<ruby class="f">靴<rt>くつ</rt></ruby>を置いたまま、いなくなってしまったんだ」</p><p>「<ruby class="f">靴<rt>くつ</rt></ruby>もないのに、どうやって帰ったんですか」</p><p>「不思議だろう。三十年間、ずっと分からなかったんだ」</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんは、黒い<ruby class="f">靴<rt>くつ</rt></ruby>を見ていた。いつもの<ruby>笑顔<rt>えがお</rt></ruby>ではなかった。</p><p>「死んだ<ruby>家内<rt>かない</rt></ruby>が、とても心配していたんだ。『この<ruby>寒<rt>さむ</rt></ruby>いのに、<ruby class="f">靴<rt>くつ</rt></ruby>もはかないで、どこへ行ったんでしょう』ってね。だから、やくそくしたんだよ。お<ruby class="f">客<rt>きゃく</rt></ruby>さんが取りに来るまで、うちで大切にあずかっておこうって。いつでも、きれいな<ruby class="f">靴<rt>くつ</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>せるように」</p><p>三十年。わたしが生まれる前からだ。</p><p>来るかどうかも分からない人のために、毎年<ruby class="f">靴<rt>くつ</rt></ruby>をみがく。<ruby class="f">北川<rt>きたがわ</rt></ruby>さんは、そういう人だった。</p><p>「では、明日の昼までに、みがいておきますね」</p><p>わたしがそう言うと、<ruby class="f">北川<rt>きたがわ</rt></ruby>さんは、しばらく<ruby>返事<rt>へんじ</rt></ruby>をしなかった。外で、電車の音がした。</p><p>「<ruby class="f">直<rt>なお</rt></ruby>ちゃん」</p><p>「はい」</p><p>「来年はもう、いりません」</p><p>「え？」</p><p>「この<ruby class="f">靴<rt>くつ</rt></ruby>をみがいてもらうのは、今年が最後です。長い間、本当にありがとう」</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんは、頭を下げた。いつもとちがう、ていねいな言い方だった。</p><p>「どうしてですか」</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんは<ruby>顔<rt>かお</rt></ruby>を上げた。うれしそうにも、悲しそうにも見える<ruby class="f">顔<rt>かお</rt></ruby>だった。</p><p>「<ruby>持ち主<rt>もちぬし</rt></ruby>が、見つかりました」</p><p>わたしは、すぐには言葉が出なかった。おくで、おじいさんの仕事の音が止まった。</p><p>「見つかったって、あの……三十年前のお<ruby class="f">客<rt>きゃく</rt></ruby>さんが？　どこにいたんですか。どんな人ですか」</p><p>「はは、<ruby class="f">直<rt>なお</rt></ruby>ちゃんは、<ruby class="f">靴<rt>くつ</rt></ruby>のことになると質問ばかりだね」</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんは、やっといつものように<ruby class="f">笑<rt>わら</rt></ruby>った。</p><p>「今日はまだ言えないんだ。先に、その人と話さないとね。明日のお昼に<ruby class="f">靴<rt>くつ</rt></ruby>を取りに来るから、そのとき、ゆっくり話すよ」</p><p>「やくそくですよ。お茶を入れて待っていますから」</p><p>「じゃあ、うちの<ruby>宿<rt>やど</rt></ruby>でいちばんおいしいおかしを持ってこよう」</p><p><ruby class="f">北川<rt>きたがわ</rt></ruby>さんはドアを開けた。外はもう暗くて、ビルの間に、もう少しでまるくなる月が出ていた。</p><p>「ああ、いい月だ」</p><p>そう言って、<ruby class="f">北川<rt>きたがわ</rt></ruby>さんは新しくなった<ruby class="f">靴<rt>くつ</rt></ruby>で歩いていった。こつ、こつ、こつ、と、まっすぐな足音が、<ruby class="f">寒<rt>さむ</rt></ruby>い道の向こうへ、少しずつ小さくなった。</p><hr><p>その夜、わたしは黒い<ruby class="f">靴<rt>くつ</rt></ruby>をみがいた。いつもより、ずっとていねいに。この<ruby class="f">靴<rt>くつ</rt></ruby>が、三十年たって、やっと<ruby>持ち主<rt>もちぬし</rt></ruby>の足に<ruby>返<rt>かえ</rt></ruby>る。そう思うと、手が止まらなかった。</p><p>おじいさんは、わたしのとなりで、左の<ruby class="f">靴<rt>くつ</rt></ruby>の中を長い間見ていた。「どうしたの」と聞いても、「いや」と言うだけだった。</p><p><ruby>台所<rt>だいどころ</rt></ruby>には、いちばんいいお茶も出しておいた。</p><p>でも、次の日のお昼、<ruby class="f">北川<rt>きたがわ</rt></ruby>さんは来なかった。</p></div></div><div class="after"><div><h3>新しい漢字</h3><ul class="kj"><li><b>靴</b><span>くつ <small>shoes</small><br><small>長靴（ながぐつ）</small></span></li><li><b>箱</b><span>はこ <small>box</small><br><small>ごみ箱（ごみばこ）</small></span></li><li><b>客</b><span>きゃく <small>customer, guest</small><br><small>お客さん（おきゃくさん）</small></span></li><li><b>宿</b><span>やど <small>inn, lodging</small><br><small>宿題（しゅくだい）</small></span></li><li><b>寒</b><span>さむ <small>cold (weather)</small><br><small>寒い（さむい）</small></span></li><li><b>笑</b><span>わら <small>to laugh, to smile</small><br><small>笑う（わらう）</small></span></li><li><b>返</b><span>かえ・へん <small>to return, to reply</small><br><small>返事（へんじ）</small></span></li><li><b>顔</b><span>かお <small>face</small><br><small>笑顔（えがお）</small></span></li><li><b>値</b><span>ね <small>price, value</small><br><small>値段（ねだん）</small></span></li></ul><h3>言葉</h3><ul class="wd"><li><span>ふろしき</span><small lang="en">square cloth for wrapping and carrying things</small></li><li><span>直す<small>なおす</small></span><small lang="en">to repair, to fix</small></li><li><span>持ち主<small>もちぬし</small></span><small lang="en">owner</small></li><li><span>値上げ<small>ねあげ</small></span><small lang="en">price increase</small></li><li><span>家内<small>かない</small></span><small lang="en">(my own) wife</small></li><li><span>あずかる</span><small lang="en">to keep something for someone</small></li><li><span>みがく</span><small lang="en">to polish</small></li><li><span>底<small>そこ</small></span><small lang="en">bottom; sole (of a shoe)</small></li><li><span>かかと</span><small lang="en">heel</small></li><li><span>運河<small>うんが</small></span><small lang="en">canal</small></li><li><span>足音<small>あしおと</small></span><small lang="en">sound of footsteps</small></li><li><span>いなくなる</span><small lang="en">to disappear, to be gone</small></li></ul><h3>問題</h3><ol class="qz"><li><ruby>直<rt>なお</rt></ruby>さんは、人に会うとき、最初に何を見ますか。<details><summary>答え</summary>その人の<ruby>靴<rt>くつ</rt></ruby>を見ます。</details></li><li><ruby>北川<rt>きたがわ</rt></ruby>さんは、なぜ毎年、黒い<ruby>靴<rt>くつ</rt></ruby>を持ってくるのですか。<details><summary>答え</summary>三十年前にいなくなったお<ruby>客<rt>きゃく</rt></ruby>さんに、いつでもきれいな<ruby>靴<rt>くつ</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>せるようにするためです。</details></li><li>「来年はもう、いりません」と<ruby>北川<rt>きたがわ</rt></ruby>さんが言ったのは、なぜですか。<details><summary>答え</summary><ruby>靴<rt>くつ</rt></ruby>の<ruby>持ち主<rt>もちぬし</rt></ruby>が見つかったからです。</details></li><li><ruby>北川<rt>きたがわ</rt></ruby>さんは、次の日の昼に何をすると言いましたか。<details><summary>答え</summary><ruby>靴<rt>くつ</rt></ruby>を取りに来て、<ruby>持ち主<rt>もちぬし</rt></ruby>のことをゆっくり話すと言いました。</details></li></ol></div></div><nav class="nav"><a href="#">もくじ</a></nav></article>
+
+</div>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const get=k=>{try{return localStorage.getItem('novels.'+k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem('novels.'+k,v)}catch{}};
+// furigana switch
+const furi=on=>{root.classList.toggle('nofuri',!on);$('#furi').setAttribute('aria-checked',on);set('furi',on?1:0)};
+// first visible paragraph, so that switching or resizing keeps the reader's place
+const ps=()=>[...$$('.chapter:not([hidden]) .story>*')];
+const top=()=>{const a=ps();const i=a.findIndex(p=>p.getBoundingClientRect().bottom>60);return i<0?a.length-1:i};
+const keep=fn=>{const p=ps()[top()],y=p?.getBoundingClientRect().top;fn();if(p&&scrollY>5)scrollBy(0,p.getBoundingClientRect().top-y)};
+$('#furi').onclick=()=>keep(()=>furi(root.classList.contains('nofuri')));furi(get('furi')!=='0');
+const sizes=[['小',17],['中',19],['大',22],['特大',26]];let si=+(get('size')??1);
+const size=()=>{const s=sizes[si]||sizes[1];root.style.setProperty('--size',s[1]+'px');$('#sizev').textContent=s[0]};
+$('#size').onclick=()=>keep(()=>{si=(si+1)%sizes.length;set('size',si);size()});size();
+document.addEventListener('click',e=>{const r=e.target.closest?.('.story ruby');if(r&&(r.classList.contains('f')||r.classList.contains('s')||root.classList.contains('nofuri')))r.classList.toggle('s')});
+// routing: #<novel>-<chapter>
+let cur=null;
+const show=()=>{const id=location.hash.slice(1),c=id&&document.getElementById('c-'+id);cur=c?id:null;
+ $('#home').hidden=!!c;$('#reader').hidden=!c;$$('.chapter').forEach(x=>x.hidden=x!==c);
+ if(c){set('last',id);set('last.'+c.dataset.novel,id);const i=+(get('pos.'+id)||0),p=ps()[i];if(i>0&&p)scrollTo(0,p.getBoundingClientRect().top+scrollY-64);else scrollTo(0,0)}
+ else{scrollTo(0,0);$$('.go[data-novel]').forEach(a=>{const l=get('last.'+a.dataset.novel);if(l&&document.getElementById('c-'+l)){a.href='#'+l;a.textContent='つづきから（第'+l.split('-').pop()+'章）'}})}};
+addEventListener('hashchange',show);show();document.fonts?.ready.then(()=>{if(cur&&scrollY>0)show()});
+let t;addEventListener('scroll',()=>{clearTimeout(t);const id=cur;t=setTimeout(()=>{if(id&&id===cur)set('pos.'+id,scrollY<80?0:top())},200)},{passive:true});
+}</script></body></html>
